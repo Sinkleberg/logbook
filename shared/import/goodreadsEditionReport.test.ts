@@ -87,7 +87,9 @@ describe('Goodreads edition report', () => {
 
 		const output = await reportEditionChanges(fetchShelf, async () => stored);
 
-		expect(output).toContain('No possible edition matches in these widget windows.');
+		expect(output).toContain(
+			'No possible edition matches in these widget windows.',
+		);
 		expect(output).not.toContain(oldId);
 		expect(output).not.toContain(nextId);
 	});
@@ -105,7 +107,9 @@ describe('Goodreads edition report', () => {
 		]);
 
 		expect(
-			output.split('\n').filter((line) => line.startsWith('Possible edition match:')),
+			output
+				.split('\n')
+				.filter((line) => line.startsWith('Possible edition match:')),
 		).toEqual([
 			'Possible edition match: book-goodreads-910000 (not observed) → book-goodreads-910002 (observed)',
 			candidateLine,
@@ -123,10 +127,14 @@ describe('Goodreads edition report', () => {
 			'currently-reading': widget([second, { ...first, noCover: true }]),
 		});
 
-		const output = await reportEditionChanges(fetchShelf, async () => [book(first)]);
+		const output = await reportEditionChanges(fetchShelf, async () => [
+			book(first),
+		]);
 
 		expect(output).toContain(candidateLine);
-		expect(output).toContain('to-read: 100 readable, 0 without an ID (window limit reached)');
+		expect(output).toContain(
+			'to-read: 100 readable, 0 without an ID (window limit reached)',
+		);
 		expect(output).toContain('currently-reading: 1 readable, 1 without an ID');
 		expect(output).toContain('Widget windows can hide editions');
 	});
@@ -154,7 +162,9 @@ describe('Goodreads edition report', () => {
 			return [book(first)];
 		});
 
-		expect(output).toContain('No possible edition matches in these widget windows.');
+		expect(output).toContain(
+			'No possible edition matches in these widget windows.',
+		);
 		expect(reads).toBe(0);
 	});
 });

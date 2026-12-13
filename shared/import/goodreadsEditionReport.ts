@@ -18,7 +18,9 @@ export async function reportEditionChanges(
 	);
 	const observed = new Map(
 		windows.flatMap(({ books }) =>
-			books.map((book) => [makeBookId('goodreads', book.bookId), book] as const),
+			books.map(
+				(book) => [makeBookId('goodreads', book.bookId), book] as const,
+			),
 		),
 	);
 	const stored = observed.size > 0 ? await readBooks() : [];
